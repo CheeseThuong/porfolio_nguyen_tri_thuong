@@ -23,17 +23,57 @@
     const sections = navLinks
       .map((link) => getHashTarget(link.getAttribute('href')))
       .filter(Boolean);
+    const sectionIdSet = new Set(sections.map((section) => section.id));
 
     const backToTop = document.createElement('button');
     backToTop.className = 'floating-control back-to-top';
     backToTop.type = 'button';
-    backToTop.setAttribute('aria-label', 'Về đầu trang');
+    backToTop.setAttribute('aria-label', global.PortfolioI18n?.t?.('back_to_top_aria') || 'Về đầu trang');
     backToTop.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
     document.body.append(backToTop);
 
+    global.PortfolioI18n?.onChange?.(() => {
+      backToTop.setAttribute('aria-label', global.PortfolioI18n?.t?.('back_to_top_aria') || 'Về đầu trang');
+    });
+
     let activeSectionId = null;
     let scrollFrame = 0;
-    let pendingHashId = null;
+    let scrollLockId = null;
+    let scrollIdleTimer = 0;
+    let scrollMaxTimer = 0;
+
+    function clearScrollLock() {
+      scrollLockId = null;
+      if (scrollIdleTimer) {
+        global.clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = 0;
+      }
+      if (scrollMaxTimer) {
+        global.clearTimeout(scrollMaxTimer);
+        scrollMaxTimer = 0;
+      }
+    }
+
+    function releaseScrollLock() {
+      clearScrollLock();
+      updateScrollState({ replaceHash: false });
+    }
+
+    function scheduleScrollIdleRelease(delayMs = 220) {
+      if (!scrollLockId) return;
+      if (scrollIdleTimer) global.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = global.setTimeout(releaseScrollLock, delayMs);
+    }
+
+    function lockScrollSpy(sectionId) {
+      clearScrollLock();
+      scrollLockId = sectionId;
+      setActiveSection(sectionId);
+      const initialIdle = prefersReducedMotion ? 120 : 520;
+      const maxHold = prefersReducedMotion ? 250 : 1800;
+      scrollIdleTimer = global.setTimeout(releaseScrollLock, initialIdle);
+      scrollMaxTimer = global.setTimeout(releaseScrollLock, maxHold);
+    }
 
     function setActiveSection(sectionId, { replaceHash = false } = {}) {
       if (sectionId === activeSectionId && !replaceHash) return;
@@ -53,14 +93,25 @@
 
       const nextHash = sectionId ? `#${sectionId}` : '#top';
       if (global.location.hash !== nextHash) {
-        global.history.replaceState(null, '', nextHash);
+        try {
+          const url = new URL(global.location.href);
+          url.hash = nextHash;
+          global.history.replaceState(null, '', url.toString());
+        } catch {
+          global.history.replaceState(null, '', nextHash);
+        }
       }
     }
 
     function getSectionInView() {
-      const scrollPaddingTop = Number.parseFloat(global.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const headerOffset = Math.max(scrollPaddingTop, nav?.offsetHeight || 0);
-      const scrollPosition = global.scrollY + headerOffset;
+      const docHeight = document.documentElement.scrollHeight;
+      const isAtBottom = global.scrollY + global.innerHeight >= docHeight - 48;
+      if (isAtBottom && sections.length) {
+        return sections[sections.length - 1];
+      }
+
+      const navHeight = nav?.offsetHeight || 64;
+      const scrollPosition = global.scrollY + navHeight + 28;
       let currentSection = null;
 
       sections.forEach((section) => {
@@ -75,15 +126,19 @@
       backToTop.classList.toggle('is-visible', isPastScrollThreshold);
       nav?.classList.toggle('navbar-scrolled', global.scrollY > 32);
 
-      const currentSection = getSectionInView();
-      if (pendingHashId) {
-        setActiveSection(pendingHashId);
+      if (scrollLockId) {
+        setActiveSection(scrollLockId);
         return;
       }
+
+      const currentSection = getSectionInView();
       setActiveSection(currentSection?.id ?? null, { replaceHash });
     }
 
     function scheduleScrollUpdate() {
+      if (scrollLockId) {
+        scheduleScrollIdleRelease(220);
+      }
       if (scrollFrame) return;
       scrollFrame = global.requestAnimationFrame(() => {
         scrollFrame = 0;
@@ -115,23 +170,63 @@
     }
 
     backToTop.addEventListener('click', () => {
-      global.history.pushState(null, '', '#top');
+      clearScrollLock();
+      try {
+        const url = new URL(global.location.href);
+        url.hash = '#top';
+        global.history.pushState(null, '', url.toString());
+      } catch {
+        global.history.pushState(null, '', '#top');
+      }
       setActiveSection(null);
       global.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
 
     global.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    global.addEventListener('scrollend', () => {
+      if (scrollLockId) releaseScrollLock();
+    }, { passive: true });
     global.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        const target = getHashTarget(link.getAttribute('href'));
-        if (!target) return;
+    // Handle navbar links and in-page anchor links pointing to tracked sections
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      const href = link.getAttribute('href');
+      const target = getHashTarget(href);
+      if (!target) return;
 
-        pendingHashId = target.id;
-        setActiveSection(target.id);
-        target.querySelectorAll('.js-reveal').forEach((element) => element.classList.add('is-revealed'));
-        closeMobileMenu({ restoreFocus: true });
+      link.addEventListener('click', (event) => {
+        const isTrackedSection = sectionIdSet.has(target.id);
+        const isNavLink = navLinks.includes(link);
+
+        if (isTrackedSection) {
+          event.preventDefault();
+          target.querySelectorAll('.js-reveal').forEach((element) => element.classList.add('is-revealed'));
+          if (isNavLink) {
+            closeMobileMenu({ restoreFocus: false });
+          }
+
+          lockScrollSpy(target.id);
+
+          try {
+            const url = new URL(global.location.href);
+            url.hash = `#${target.id}`;
+            global.history.pushState(null, '', url.toString());
+          } catch {
+            global.history.pushState(null, '', `#${target.id}`);
+          }
+
+          // Calculate clean target Y after mobile menu collapses
+          global.requestAnimationFrame(() => {
+            const navHeight = nav?.offsetHeight || 64;
+            const targetTop = Math.max(0, target.getBoundingClientRect().top + global.scrollY - navHeight - 12);
+            global.scrollTo({
+              top: targetTop,
+              behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+          });
+        } else if (isNavLink) {
+          closeMobileMenu({ restoreFocus: true });
+        }
       });
     });
 
@@ -139,6 +234,14 @@
       if (event.key !== 'Escape') return;
       event.preventDefault();
       closeMobileMenu({ restoreFocus: true });
+    }
+
+    if (menuToggle && menu) {
+      menuToggle.addEventListener('click', () => {
+        if (global.bootstrap?.Collapse) return;
+        const isOpen = menu.classList.toggle('show');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
     }
 
     document.addEventListener('keydown', handleEscape, { capture: true });
@@ -151,25 +254,30 @@
 
     function synchronizeHashTarget() {
       const target = getHashTarget(global.location.hash);
-      pendingHashId = target?.id ?? null;
-      setActiveSection(target?.id ?? null);
-
       if (!target) {
+        clearScrollLock();
         global.requestAnimationFrame(() => updateScrollState({ replaceHash: false }));
         return;
+      }
+
+      if (scrollLockId === target.id) {
+        setActiveSection(target.id);
+        return;
+      }
+
+      if (sectionIdSet.has(target.id)) {
+        lockScrollSpy(target.id);
       }
 
       global.requestAnimationFrame(() => {
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
         global.requestAnimationFrame(() => {
-          pendingHashId = null;
           updateScrollState({ replaceHash: false });
         });
       });
     }
 
     global.addEventListener('hashchange', synchronizeHashTarget);
-
     global.addEventListener('popstate', synchronizeHashTarget);
 
     if (global.location.hash) {

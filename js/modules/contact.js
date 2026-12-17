@@ -7,6 +7,10 @@
     templateId: 'template_v0k8rw4'
   });
 
+  function t(key) {
+    return global.PortfolioI18n?.t?.(key) || '';
+  }
+
   function init() {
     const contactForm = document.getElementById('contactForm');
     if (!contactForm || contactForm.dataset.contactInitialized === 'true') return;
@@ -17,9 +21,9 @@
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const submitLabel = submitButton?.querySelector('span');
     const fields = [
-      { input: document.getElementById('name'), error: document.getElementById('name-error'), validate: (value) => value.length >= 2 ? '' : 'Nhập họ và tên với ít nhất 2 ký tự.' },
-      { input: document.getElementById('email'), error: document.getElementById('email-error'), validate: (value, input) => input.validity.valid && value ? '' : 'Nhập địa chỉ email hợp lệ.' },
-      { input: document.getElementById('message'), error: document.getElementById('message-error'), validate: (value) => value.length >= 10 ? '' : 'Lời nhắn cần có ít nhất 10 ký tự.' }
+      { input: document.getElementById('name'), error: document.getElementById('name-error'), validate: (value) => value.length >= 2 ? '' : t('form_err_name') },
+      { input: document.getElementById('email'), error: document.getElementById('email-error'), validate: (value, input) => input.validity.valid && value ? '' : t('form_err_email') },
+      { input: document.getElementById('message'), error: document.getElementById('message-error'), validate: (value) => value.length >= 10 ? '' : t('form_err_msg') }
     ].filter(({ input, error }) => input && error);
     let isSubmitting = false;
     let emailClientInitialized = false;
@@ -35,7 +39,7 @@
       const emailLink = document.createElement('a');
       emailLink.href = 'mailto:nguyentrithuong471@gmail.com';
       emailLink.textContent = 'nguyentrithuong471@gmail.com';
-      formError.replaceChildren('Không thể gửi tự động vào lúc này. Gửi trực tiếp qua ', emailLink, '.');
+      formError.replaceChildren(t('form_fallback_prefix'), emailLink, '.');
       formError.classList.remove('d-none');
     }
 
@@ -60,7 +64,7 @@
       if (!submitButton) return;
       submitButton.disabled = submitting;
       submitButton.classList.toggle('is-loading', submitting);
-      if (submitLabel) submitLabel.textContent = submitting ? 'Đang gửi…' : 'Gửi lời nhắn';
+      if (submitLabel) submitLabel.textContent = submitting ? t('form_submitting') : t('form_submit');
     }
 
     function getEmailClient() {
@@ -85,6 +89,20 @@
       });
     });
 
+    global.PortfolioI18n?.onChange?.(() => {
+      fields.forEach((field) => {
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+        }
+      });
+      if (formError && !formError.classList.contains('d-none')) {
+        setMessage(formError, '');
+      }
+      if (successMessage && !successMessage.classList.contains('d-none')) {
+        setMessage(successMessage, t('form_success'));
+      }
+    });
+
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (isSubmitting) return;
@@ -94,7 +112,7 @@
 
       const honeypot = document.getElementById('honeypot');
       if (honeypot?.value.trim()) {
-        setMessage(successMessage, 'Tin nhắn đã được gửi. Cảm ơn bạn đã liên hệ.');
+        setMessage(successMessage, t('form_success'));
         contactForm.reset();
         fields.forEach((field) => setFieldError(field, ''));
         return;
@@ -102,7 +120,7 @@
 
       const invalidField = validateForm();
       if (invalidField) {
-        setMessage(formError, 'Vui lòng kiểm tra lại các trường được đánh dấu.');
+        setMessage(formError, t('form_err_summary'));
         invalidField.input.focus();
         return;
       }
@@ -120,7 +138,7 @@
           message: document.getElementById('message').value.trim()
         });
 
-        setMessage(successMessage, 'Tin nhắn đã được gửi. Cảm ơn bạn đã liên hệ.');
+        setMessage(successMessage, t('form_success'));
         contactForm.reset();
         fields.forEach((field) => setFieldError(field, ''));
       } catch {

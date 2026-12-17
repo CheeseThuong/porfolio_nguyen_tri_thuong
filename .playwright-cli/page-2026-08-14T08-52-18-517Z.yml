@@ -1,0 +1,501 @@
+- generic [active] [ref=e1]:
+  - link "Bỏ qua đến nội dung chính" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic:
+    - img
+    - img
+    - img
+    - img
+    - img
+    - img
+    - img
+    - img:
+      - generic: Esc
+    - img
+  - banner [ref=e3]:
+    - navigation "Điều hướng chính" [ref=e4]:
+      - generic [ref=e5]:
+        - link "Nguyễn Trí Thượng, về đầu trang" [ref=e6] [cursor=pointer]:
+          - /url: "#top"
+          - text: Nguyễn Trí Thượng
+        - list [ref=e8]:
+          - listitem [ref=e9]:
+            - link "Dự án" [ref=e10] [cursor=pointer]:
+              - /url: "#work"
+          - listitem [ref=e11]:
+            - link "Năng lực" [ref=e12] [cursor=pointer]:
+              - /url: "#expertise"
+          - listitem [ref=e13]:
+            - link "Giới thiệu" [ref=e14] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e15]:
+            - link "Liên hệ" [ref=e16] [cursor=pointer]:
+              - /url: "#contact"
+          - listitem [ref=e17]:
+            - link "GitHub (mở trong tab mới)" [ref=e18] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong
+              - text: GitHub
+              - generic [ref=e19]: (mở trong tab mới)
+    - generic "Nguyễn Trí Thượng" [ref=e20]:
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - paragraph [ref=e24]: AI/ML developer
+          - heading "Nguyễn Trí Thượng" [level=1] [ref=e25]
+          - paragraph [ref=e26]: AI / Machine Learning / Applied Software
+          - paragraph [ref=e27]: Sinh viên ngành Trí tuệ nhân tạo xây dựng hệ thống nhận dạng tiếng nói, retrieval chatbot, mô hình dự đoán và API phục vụ ứng dụng.
+          - generic "Liên kết chính" [ref=e28]:
+            - link "Xem dự án" [ref=e29] [cursor=pointer]:
+              - /url: "#work"
+            - link "GitHub (mở trong tab mới)" [ref=e30] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong
+              - text: GitHub
+              - generic [ref=e31]: (mở trong tab mới)
+        - generic [ref=e32]:
+          - img "Chân dung Nguyễn Trí Thượng" [ref=e35]
+          - complementary "Tóm tắt kỹ thuật" [ref=e36]:
+            - heading "Tóm tắt kỹ thuật" [level=2] [ref=e37]: NTT / Tóm tắt kỹ thuật
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - term [ref=e40]: Trọng tâm AI
+                - definition [ref=e41]: Speech, retrieval và predictive modeling.
+              - generic [ref=e42]:
+                - term [ref=e43]: Xây dựng
+                - definition [ref=e44]: PyTorch, Hugging Face, Flask/FastAPI.
+              - generic [ref=e45]:
+                - term [ref=e46]: Delivery
+                - definition [ref=e47]: Testing, Docker, GitHub Actions.
+  - main [ref=e48]:
+    - region "Dự án tiêu biểu" [ref=e49]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - heading "Dự án tiêu biểu" [level=2] [ref=e52]
+          - paragraph [ref=e53]: Một số dự án tiêu biểu về xử lý tiếng nói, truy xuất tri thức và mô hình dự đoán.
+        - list "Danh sách dự án tiêu biểu" [ref=e54]:
+          - listitem [ref=e55]:
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - generic [ref=e59]: 
+                - generic [ref=e60]: Speech & NLP
+                - generic [ref=e61]: Research project
+              - heading "VietASR Pro" [level=3] [ref=e62]
+              - paragraph [ref=e63]: Hệ thống nhận dạng tiếng nói tiếng Việt dùng Wav2Vec 2.0, PyTorch và Hugging Face, kèm Flask demo và FastAPI API.
+              - paragraph [ref=e64]: "Best WER: 13.31%. Metric được công bố trong README của repository."
+              - list "Công nghệ của VietASR Pro" [ref=e65]:
+                - listitem [ref=e66]: Python
+                - listitem [ref=e67]: PyTorch
+                - listitem [ref=e68]: Wav2Vec 2.0
+                - listitem [ref=e69]: Hugging Face
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e71] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Vietnamese-asr
+              - text: Xem repository
+              - generic [ref=e72]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e73]:
+            - generic [ref=e74]:
+              - generic [ref=e75]:
+                - generic [ref=e77]: 
+                - generic [ref=e78]: RAG & AI Applications
+                - generic [ref=e79]: Prototype
+              - heading "TBD RAG Chatbot" [level=3] [ref=e80]
+              - paragraph [ref=e81]: Hybrid RAG local-first cho tra cứu tuyển sinh, kết hợp frontend React với FastAPI, ChromaDB và Gemini.
+              - paragraph [ref=e82]: Repository mô tả citations, ingest, query rewriting và safe fallback.
+              - list "Công nghệ của TBD RAG Chatbot" [ref=e83]:
+                - listitem [ref=e84]: React
+                - listitem [ref=e85]: TypeScript
+                - listitem [ref=e86]: Vite
+                - listitem [ref=e87]: FastAPI
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e89] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/TBD-RAG-Chatbot
+              - text: Xem repository
+              - generic [ref=e90]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e91]:
+            - generic [ref=e92]:
+              - generic [ref=e93]:
+                - generic [ref=e95]: 
+                - generic [ref=e96]: Machine Learning
+                - generic [ref=e97]: Academic project
+              - heading "Sentiment Analysis RNN/LSTM/BERT" [level=3] [ref=e98]
+              - paragraph [ref=e99]: Project so sánh RNN, LSTM và BERT cho bài toán sentiment analysis trên IMDB 50K.
+              - paragraph [ref=e100]: Repository dùng IMDB 50K, PyTorch, Hugging Face và cung cấp Kaggle notebook.
+              - list "Công nghệ của Sentiment Analysis RNN/LSTM/BERT" [ref=e101]:
+                - listitem [ref=e102]: Python
+                - listitem [ref=e103]: PyTorch
+                - listitem [ref=e104]: Hugging Face
+                - listitem [ref=e105]: RNN
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e107] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/sentiment-analysis-rnn-lstm-bert
+              - text: Xem repository
+              - generic [ref=e108]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e109]:
+            - generic [ref=e110]:
+              - generic [ref=e111]:
+                - generic [ref=e113]: 
+                - generic [ref=e114]: Machine Learning
+                - generic [ref=e115]: Academic project
+              - heading "Fish Pond Water Level Prediction" [level=3] [ref=e116]
+              - paragraph [ref=e117]: Ứng dụng dự đoán mực nước ao cá bằng Linear, Ridge và Polynomial Regression với giao diện Streamlit.
+              - paragraph [ref=e118]: Repository dùng scikit-learn, Streamlit và dataset mô phỏng gồm 800 samples.
+              - list "Công nghệ của Fish Pond Water Level Prediction" [ref=e119]:
+                - listitem [ref=e120]: Python
+                - listitem [ref=e121]: scikit-learn
+                - listitem [ref=e122]: Linear Regression
+                - listitem [ref=e123]: Ridge
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e125] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Predicting-water-levels-using-Linear-Regression
+              - text: Xem repository
+              - generic [ref=e126]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e127]:
+            - generic [ref=e128]:
+              - generic [ref=e129]:
+                - generic [ref=e131]: 
+                - generic [ref=e132]: Full-stack Systems
+                - generic [ref=e133]: Prototype
+              - heading "Interpretation of the I Ching" [level=3] [ref=e134]
+              - paragraph [ref=e135]: Prototype ứng dụng lập quẻ với React 19, TypeScript và khả năng export kết quả dưới dạng PNG/SVG.
+              - paragraph [ref=e136]: AI Oracle và Decision Scorer hiện là mock; nhiều dữ liệu vẫn ở trạng thái TODO.
+              - list "Công nghệ của Interpretation of the I Ching" [ref=e137]:
+                - listitem [ref=e138]: React 19
+                - listitem [ref=e139]: TypeScript
+                - listitem [ref=e140]: Vite
+                - listitem [ref=e141]: Vitest
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e143] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Interpretation-of-the-I-Ching
+              - text: Xem repository
+              - generic [ref=e144]: (mở trong tab mới)
+              - text: ↗
+    - region "Kho dự án" [ref=e145]:
+      - generic [ref=e146]:
+        - generic [ref=e147]:
+          - heading "Kho dự án" [level=2] [ref=e148]
+          - paragraph [ref=e149]: Danh mục dự án theo Speech & NLP, RAG & AI Applications, Machine Learning, Full-stack Systems và DevOps & Labs.
+        - group "Bộ lọc dự án" [ref=e150]:
+          - button "Tất cả (11)" [pressed] [ref=e151] [cursor=pointer]
+          - button "Speech & NLP (2)" [ref=e152] [cursor=pointer]
+          - button "RAG & AI Applications (1)" [ref=e153] [cursor=pointer]
+          - button "Machine Learning (2)" [ref=e154] [cursor=pointer]
+          - button "Full-stack Systems (3)" [ref=e155] [cursor=pointer]
+          - button "DevOps & Labs (3)" [ref=e156] [cursor=pointer]
+        - list "Kho dự án, 11 kết quả" [ref=e157]:
+          - listitem [ref=e158]:
+            - generic [ref=e159]:
+              - generic [ref=e160]:
+                - generic [ref=e162]: 
+                - generic [ref=e163]: Speech & NLP
+                - generic [ref=e164]: Research project
+              - heading "VietASR Pro" [level=3] [ref=e165]
+              - paragraph [ref=e166]: Hệ thống nhận dạng tiếng nói tiếng Việt dùng Wav2Vec 2.0, PyTorch và Hugging Face, kèm Flask demo và FastAPI API.
+              - list "Công nghệ của VietASR Pro" [ref=e167]:
+                - listitem [ref=e168]: Python
+                - listitem [ref=e169]: PyTorch
+                - listitem [ref=e170]: Wav2Vec 2.0
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e172] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Vietnamese-asr
+              - text: Xem repository
+              - generic [ref=e173]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e174]:
+            - generic [ref=e175]:
+              - generic [ref=e176]:
+                - generic [ref=e178]: 
+                - generic [ref=e179]: RAG & AI Applications
+                - generic [ref=e180]: Prototype
+              - heading "TBD RAG Chatbot" [level=3] [ref=e181]
+              - paragraph [ref=e182]: Hybrid RAG local-first cho tra cứu tuyển sinh, kết hợp frontend React với FastAPI, ChromaDB và Gemini.
+              - list "Công nghệ của TBD RAG Chatbot" [ref=e183]:
+                - listitem [ref=e184]: React
+                - listitem [ref=e185]: TypeScript
+                - listitem [ref=e186]: Vite
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e188] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/TBD-RAG-Chatbot
+              - text: Xem repository
+              - generic [ref=e189]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e190]:
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - generic [ref=e194]: 
+                - generic [ref=e195]: Machine Learning
+                - generic [ref=e196]: Academic project
+              - heading "Sentiment Analysis RNN/LSTM/BERT" [level=3] [ref=e197]
+              - paragraph [ref=e198]: Project so sánh RNN, LSTM và BERT cho bài toán sentiment analysis trên IMDB 50K.
+              - list "Công nghệ của Sentiment Analysis RNN/LSTM/BERT" [ref=e199]:
+                - listitem [ref=e200]: Python
+                - listitem [ref=e201]: PyTorch
+                - listitem [ref=e202]: Hugging Face
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e204] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/sentiment-analysis-rnn-lstm-bert
+              - text: Xem repository
+              - generic [ref=e205]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e206]:
+            - generic [ref=e207]:
+              - generic [ref=e208]:
+                - generic [ref=e210]: 
+                - generic [ref=e211]: Machine Learning
+                - generic [ref=e212]: Academic project
+              - heading "Fish Pond Water Level Prediction" [level=3] [ref=e213]
+              - paragraph [ref=e214]: Ứng dụng dự đoán mực nước ao cá bằng Linear, Ridge và Polynomial Regression với giao diện Streamlit.
+              - list "Công nghệ của Fish Pond Water Level Prediction" [ref=e215]:
+                - listitem [ref=e216]: Python
+                - listitem [ref=e217]: scikit-learn
+                - listitem [ref=e218]: Linear Regression
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e220] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Predicting-water-levels-using-Linear-Regression
+              - text: Xem repository
+              - generic [ref=e221]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e222]:
+            - generic [ref=e223]:
+              - generic [ref=e224]:
+                - generic [ref=e226]: 
+                - generic [ref=e227]: Speech & NLP
+                - generic [ref=e228]: Academic project
+              - heading "BotChat Support Students TBD" [level=3] [ref=e229]
+              - paragraph [ref=e230]: Retrieval chatbot hỗ trợ sinh viên bằng đối sánh văn bản truyền thống và giao diện desktop Tkinter.
+              - list "Công nghệ của BotChat Support Students TBD" [ref=e231]:
+                - listitem [ref=e232]: Python
+                - listitem [ref=e233]: TF-IDF
+                - listitem [ref=e234]: Cosine Similarity
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e236] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/BotChat-Support-Students-TBD
+              - text: Xem repository
+              - generic [ref=e237]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e238]:
+            - generic [ref=e239]:
+              - generic [ref=e240]:
+                - generic [ref=e242]: 
+                - generic [ref=e243]: Full-stack Systems
+                - generic [ref=e244]: Prototype
+              - heading "Interpretation of the I Ching" [level=3] [ref=e245]
+              - paragraph [ref=e246]: Prototype ứng dụng lập quẻ với React 19, TypeScript và khả năng export kết quả dưới dạng PNG/SVG.
+              - list "Công nghệ của Interpretation of the I Ching" [ref=e247]:
+                - listitem [ref=e248]: React 19
+                - listitem [ref=e249]: TypeScript
+                - listitem [ref=e250]: Vite
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e252] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/Interpretation-of-the-I-Ching
+              - text: Xem repository
+              - generic [ref=e253]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e254]:
+            - generic [ref=e255]:
+              - generic [ref=e256]:
+                - generic [ref=e258]: 
+                - generic [ref=e259]: Full-stack Systems
+                - generic [ref=e260]: Academic project
+              - heading "TBD Bank" [level=3] [ref=e261]
+              - paragraph [ref=e262]: Ứng dụng ngân hàng xây dựng với ASP.NET Core 9, Entity Framework Core, Identity và Clean Architecture.
+              - list "Công nghệ của TBD Bank" [ref=e263]:
+                - listitem [ref=e264]: ASP.NET Core 9
+                - listitem [ref=e265]: Entity Framework Core
+                - listitem [ref=e266]: Identity
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e268] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/TBD-Bank
+              - text: Xem repository
+              - generic [ref=e269]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e270]:
+            - generic [ref=e271]:
+              - generic [ref=e272]:
+                - generic [ref=e274]: 
+                - generic [ref=e275]: Full-stack Systems
+                - generic [ref=e276]: Academic project
+              - heading "KPI Grading System" [level=3] [ref=e277]
+              - paragraph [ref=e278]: Hệ thống quản lý KPI giảng viên với authentication, dashboard và luồng reporting.
+              - list "Công nghệ của KPI Grading System" [ref=e279]:
+                - listitem [ref=e280]: Node.js
+                - listitem [ref=e281]: Express
+                - listitem [ref=e282]: MongoDB
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e284] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/KPI-GRADING-SYSTEM
+              - text: Xem repository
+              - generic [ref=e285]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e286]:
+            - generic [ref=e287]:
+              - generic [ref=e288]:
+                - generic [ref=e290]: 
+                - generic [ref=e291]: DevOps & Labs
+                - generic [ref=e292]: Lab
+              - heading "Flask CI/CD App" [level=3] [ref=e293]
+              - paragraph [ref=e294]: Flask application dùng làm bài thực hành CI/CD từ kiểm thử đến container và triển khai VPS.
+              - list "Công nghệ của Flask CI/CD App" [ref=e295]:
+                - listitem [ref=e296]: Flask
+                - listitem [ref=e297]: pytest
+                - listitem [ref=e298]: Docker
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e300] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/flask-cicd-app
+              - text: Xem repository
+              - generic [ref=e301]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e302]:
+            - generic [ref=e303]:
+              - generic [ref=e304]:
+                - generic [ref=e306]: 
+                - generic [ref=e307]: DevOps & Labs
+                - generic [ref=e308]: Lab
+              - heading "Student GitHub Actions Lab" [level=3] [ref=e309]
+              - paragraph [ref=e310]: Node.js lab tập trung vào workflow GitHub Actions cho build, test và artifact.
+              - list "Công nghệ của Student GitHub Actions Lab" [ref=e311]:
+                - listitem [ref=e312]: Node.js
+                - listitem [ref=e313]: Jest
+                - listitem [ref=e314]: GitHub Actions
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e316] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/student-github-actions-lab
+              - text: Xem repository
+              - generic [ref=e317]: (mở trong tab mới)
+              - text: ↗
+          - listitem [ref=e318]:
+            - generic [ref=e319]:
+              - generic [ref=e320]:
+                - generic [ref=e322]: 
+                - generic [ref=e323]: DevOps & Labs
+                - generic [ref=e324]: Lab
+              - heading "Student Docker DevOps Lab" [level=3] [ref=e325]
+              - paragraph [ref=e326]: DevOps lab được giữ trong project archive và chưa dùng làm case study chi tiết.
+              - list "Công nghệ của Student Docker DevOps Lab" [ref=e327]:
+                - listitem [ref=e328]: Chưa mô tả sâu
+            - link "Xem repository (mở trong tab mới) ↗" [ref=e330] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong/student-docker-devops-lab
+              - text: Xem repository
+              - generic [ref=e331]: (mở trong tab mới)
+              - text: ↗
+    - region "Năng lực chuyên môn" [ref=e332]:
+      - generic [ref=e333]:
+        - generic [ref=e334]:
+          - heading "Năng lực chuyên môn" [level=2] [ref=e335]
+          - paragraph [ref=e336]: Năng lực được mô tả bằng project đã thực hiện, không dùng phần trăm tự đánh giá.
+        - generic [ref=e337]:
+          - article [ref=e338]:
+            - heading "Speech, NLP và retrieval" [level=3] [ref=e339]
+            - paragraph [ref=e340]: VietASR Pro là bằng chứng cho pipeline nhận dạng tiếng Việt với Wav2Vec 2.0; TBD RAG Chatbot và BotChat Support Students TBD thể hiện hai hướng retrieval khác nhau.
+            - list "Project bằng chứng cho Speech, NLP và retrieval" [ref=e341]:
+              - listitem [ref=e342]:
+                - link "VietASR Pro (mở trong tab mới) ↗" [ref=e343] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/Vietnamese-asr
+                  - text: VietASR Pro
+                  - generic [ref=e344]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e345]:
+                - link "TBD RAG Chatbot (mở trong tab mới) ↗" [ref=e346] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/TBD-RAG-Chatbot
+                  - text: TBD RAG Chatbot
+                  - generic [ref=e347]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e348]:
+                - link "BotChat Support Students TBD (mở trong tab mới) ↗" [ref=e349] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/BotChat-Support-Students-TBD
+                  - text: BotChat Support Students TBD
+                  - generic [ref=e350]: (mở trong tab mới)
+                  - text: ↗
+          - article [ref=e351]:
+            - heading "Modeling và experimentation" [level=3] [ref=e352]
+            - paragraph [ref=e353]: Các project sentiment analysis và dự đoán mực nước thể hiện việc so sánh mô hình, làm việc với dataset và đưa kết quả vào notebook hoặc ứng dụng Streamlit.
+            - list "Project bằng chứng cho modeling và experimentation" [ref=e354]:
+              - listitem [ref=e355]:
+                - link "Sentiment Analysis RNN/LSTM/BERT (mở trong tab mới) ↗" [ref=e356] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/sentiment-analysis-rnn-lstm-bert
+                  - text: Sentiment Analysis RNN/LSTM/BERT
+                  - generic [ref=e357]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e358]:
+                - link "Fish Pond Water Level Prediction (mở trong tab mới) ↗" [ref=e359] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/Predicting-water-levels-using-Linear-Regression
+                  - text: Fish Pond Water Level Prediction
+                  - generic [ref=e360]: (mở trong tab mới)
+                  - text: ↗
+          - article [ref=e361]:
+            - heading "Applied software và delivery" [level=3] [ref=e362]
+            - paragraph [ref=e363]: TBD Bank và KPI Grading System cung cấp bằng chứng về backend/web application; Flask CI/CD App cùng GitHub Actions Lab thể hiện thực hành test, container và CI.
+            - list "Project bằng chứng cho applied software và delivery" [ref=e364]:
+              - listitem [ref=e365]:
+                - link "TBD Bank (mở trong tab mới) ↗" [ref=e366] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/TBD-Bank
+                  - text: TBD Bank
+                  - generic [ref=e367]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e368]:
+                - link "KPI Grading System (mở trong tab mới) ↗" [ref=e369] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/KPI-GRADING-SYSTEM
+                  - text: KPI Grading System
+                  - generic [ref=e370]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e371]:
+                - link "Flask CI/CD App (mở trong tab mới) ↗" [ref=e372] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/flask-cicd-app
+                  - text: Flask CI/CD App
+                  - generic [ref=e373]: (mở trong tab mới)
+                  - text: ↗
+              - listitem [ref=e374]:
+                - link "Student GitHub Actions Lab (mở trong tab mới) ↗" [ref=e375] [cursor=pointer]:
+                  - /url: https://github.com/CheeseThuong/student-github-actions-lab
+                  - text: Student GitHub Actions Lab
+                  - generic [ref=e376]: (mở trong tab mới)
+                  - text: ↗
+    - region "Giới thiệu" [ref=e377]:
+      - generic [ref=e378]:
+        - heading "Giới thiệu" [level=2] [ref=e380]
+        - generic [ref=e381]:
+          - article [ref=e382]:
+            - heading "Hướng phát triển" [level=3] [ref=e383]
+            - paragraph [ref=e384]: Tôi phát triển năng lực AI/ML từ modeling đến phần mềm ứng dụng, ưu tiên các project có code, phương pháp và bằng chứng triển khai rõ ràng.
+            - paragraph [ref=e385]: Hướng phát triển hiện tại gồm nhận dạng tiếng nói, NLP/retrieval, mô hình dự đoán và các API phục vụ sản phẩm.
+            - paragraph [ref=e386]: Phù hợp để trao đổi về project AI/ML, học tập kỹ thuật và cơ hội cộng tác liên quan đến phần mềm ứng dụng.
+          - complementary "Thông tin học tập" [ref=e387]:
+            - heading "Thông tin học tập" [level=3] [ref=e388]
+            - paragraph [ref=e389]:
+              - strong [ref=e390]: Đại học Thái Bình Dương
+            - paragraph [ref=e391]: Ngành Trí tuệ nhân tạo
+            - paragraph [ref=e392]: Nha Trang, Việt Nam
+    - region "Liên hệ" [ref=e393]:
+      - generic [ref=e394]:
+        - heading "Liên hệ" [level=2] [ref=e396]
+        - generic [ref=e397]:
+          - generic [ref=e398]:
+            - paragraph [ref=e399]: Trao đổi về project, học tập hoặc cơ hội phù hợp. Mình sẽ phản hồi qua email khi nhận được tin nhắn.
+            - link "nguyentrithuong471@gmail.com" [ref=e400] [cursor=pointer]:
+              - /url: mailto:nguyentrithuong471@gmail.com
+            - link "GitHub (mở trong tab mới)" [ref=e401] [cursor=pointer]:
+              - /url: https://github.com/CheeseThuong
+              - text: GitHub
+              - generic [ref=e402]: ↗
+              - generic [ref=e403]: (mở trong tab mới)
+          - generic [ref=e405]:
+            - paragraph [ref=e406]: Các trường đều bắt buộc. Dùng email bạn có thể nhận phản hồi.
+            - generic [ref=e407]:
+              - generic [ref=e408]: Họ và tên
+              - textbox "Họ và tên" [ref=e409]
+              - generic [ref=e410]: Nhập ít nhất 2 ký tự.
+            - generic [ref=e411]:
+              - generic [ref=e412]: Email
+              - textbox "Email" [ref=e413]
+              - generic [ref=e414]: Dùng địa chỉ email bạn có thể nhận phản hồi.
+            - generic [ref=e415]:
+              - generic [ref=e416]: Lời nhắn
+              - textbox "Lời nhắn" [ref=e417]
+              - generic [ref=e418]: Nêu ngắn gọn nội dung cần trao đổi, tối thiểu 10 ký tự.
+            - button "Gửi lời nhắn" [ref=e419] [cursor=pointer]:
+              - generic [ref=e420]: Gửi lời nhắn
+  - contentinfo [ref=e421]:
+    - generic [ref=e422]:
+      - paragraph [ref=e423]:
+        - strong [ref=e424]: Nguyễn Trí Thượng
+        - text: · AI/ML developer in training
+      - navigation "Điều hướng cuối trang" [ref=e425]:
+        - link "Email" [ref=e426] [cursor=pointer]:
+          - /url: mailto:nguyentrithuong471@gmail.com
+        - link "GitHub (mở trong tab mới)" [ref=e427] [cursor=pointer]:
+          - /url: https://github.com/CheeseThuong
+          - text: GitHub
+          - generic [ref=e428]: (mở trong tab mới)
+        - link "LinkedIn (mở trong tab mới)" [ref=e429] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/tri-thuong-nguyen-5264b62ba/
+          - text: LinkedIn
+          - generic [ref=e430]: (mở trong tab mới)
+        - link "Về đầu trang" [ref=e431] [cursor=pointer]:
+          - /url: "#top"
+      - paragraph [ref=e432]: © 2026 Nguyễn Trí Thượng

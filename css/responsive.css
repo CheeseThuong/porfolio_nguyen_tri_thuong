@@ -29,11 +29,12 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
   }
 
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
 
   .section {
     padding: 3rem 0;
+    scroll-margin-top: 4.5rem;
   }
 
   .navbar {
@@ -42,11 +43,17 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
   }
 
   .navbar-brand {
-    font-size: 1.1rem;
-    max-width: 60%;
+    font-size: 1.05rem;
+    max-width: 48%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .lang-switcher__btn {
+    height: 26px;
+    min-width: 34px;
+    padding: 0 9px;
   }
 
   /* Hero Section */
@@ -66,14 +73,16 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
   }
 
   .hero-premium__cta {
-    flex-direction: column;
+    flex-wrap: wrap;
     width: 100%;
-    gap: var(--space-3);
+    gap: 8px;
   }
 
-  .hero-premium__cta .btn {
-    width: 100%;
-    min-height: 48px; /* Touch target safety */
+  .hero-premium__cta .hero-cta {
+    height: 38px;
+    min-height: 38px;
+    font-size: 13px;
+    padding: 0 14px;
   }
 
   .hero-profile {
@@ -105,8 +114,10 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
 
   .project-filter__button {
     white-space: nowrap;
-    padding: 6px 12px;
-    font-size: var(--text-xs);
+    height: 30px;
+    min-height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
   }
 
   .project-card__body {
@@ -149,12 +160,12 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
 }
 
 /* ============================================================
-   1b. BREAKPOINT: very small screens < 390px
+   1b. BREAKPOINT: mobile screens < 480px
    ============================================================ */
-@media (max-width: 389px) {
+@media (max-width: 479.98px) {
   .engineering-snapshot > div {
     grid-template-columns: 1fr;
-    gap: 0.2rem;
+    row-gap: 2px;
   }
 
   .engineering-snapshot dt {
@@ -201,41 +212,52 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
 /* ============================================================
    3. MOBILE LAYOUT SCALING AND BACKGROUND ART LIMITATION
    ============================================================ */
+@media (max-width: 1023.98px) {
+  /* Hide center-gap bracket watermark when Hero stacks to single column */
+  .hero-wm--brackets,
+  .hero-wm--key {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767.98px) {
-  /* Hide excessive background art motifs to maintain clean spacing and performance on mobile */
-  .bg-art-icon--database,
-  .bg-art-icon--cloud,
-  .bg-art-icon--gamepad,
-  .bg-art-icon--key,
-  .bg-art-icon--grid {
+  /* Keep only 2 subtle edge motifs in Hero and 1-2 clean margin motifs on mobile */
+  .hero-wm--neural,
+  .hero-dot-grid--corner,
+  .bg-art-icon--vectorgrid,
+  .bg-art-icon--terminal,
+  .bg-art-icon--monogram {
     display: none !important;
   }
 
-  /* Scale remaining motifs slightly smaller on mobile */
+  .hero-wm--cloud {
+    top: 64px;
+    left: 12px;
+    width: 60px;
+    height: 60px;
+    opacity: 0.10;
+  }
+
+  .hero-wm--waveform {
+    top: 66px;
+    right: 12px;
+    width: 74px;
+    height: 58px;
+    opacity: 0.10;
+  }
+
+  .hero-dot-grid--profile {
+    width: 240px;
+    height: 240px;
+    top: 46%;
+    right: 6%;
+    opacity: 0.5;
+  }
+
   .bg-art-icon {
-    width: clamp(50px, 10vw, 75px);
-    height: clamp(50px, 10vw, 75px);
-  }
-
-  /* Adjust placement of mobile motifs to prevent overlaps with stacked content */
-  .bg-art-icon--brackets {
-    top: 15%;
-    left: 4%;
-  }
-
-  .bg-art-icon--cpu {
-    top: 5%;
-    right: 4%;
-  }
-
-  .bg-art-icon--terminal {
-    top: 45%;
-    left: 6%;
-  }
-
-  .bg-art-icon--neural {
-    top: 75%;
-    right: 4%;
+    width: 58px;
+    height: 58px;
+    opacity: 0.09;
   }
 }
 
@@ -303,6 +325,8 @@ RESPONSIVE CSS: TECHNICAL LIGHT PORTFOLIO
   .project-filter,
   .floating-control,
   #contactForm button,
+  .antigravity-canvas,
+  .hero-watermarks,
   .site-background-art {
     display: none !important;
   }

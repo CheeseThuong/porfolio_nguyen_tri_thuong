@@ -7,7 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // 2. Initialize all portfolio JS modules
+  // 2. Initialize bilingual i18n first so modules render with active language
+  if (window.PortfolioI18n && typeof window.PortfolioI18n.init === 'function') {
+    window.PortfolioI18n.init();
+  }
+
+  // 3. Initialize all portfolio JS modules
   if (window.PortfolioProjects && typeof window.PortfolioProjects.init === 'function') {
     window.PortfolioProjects.init();
   }
@@ -18,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (window.PortfolioReveal && typeof window.PortfolioReveal.init === 'function') {
     window.PortfolioReveal.init();
+  }
+
+  if (window.PortfolioAntigravity && typeof window.PortfolioAntigravity.init === 'function') {
+    window.PortfolioAntigravity.init();
   }
 
   if (window.PortfolioContact && typeof window.PortfolioContact.init === 'function') {
